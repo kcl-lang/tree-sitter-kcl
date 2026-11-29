@@ -165,8 +165,6 @@ module.exports = grammar({
   ],
 
   supertypes: $ => [
-    $._simple_stmt,
-    $._compound_stmt,
     $._expr,
     $.primary_expr,
     $.parameter,
