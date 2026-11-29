@@ -1044,7 +1044,7 @@ module.exports = grammar({
 
     comment: _ => token(seq('#', /.*/)),
 
-    line_continuation: _ => token(seq('\\', choice(seq(optional('\r'), '\n'), '\0'))),
+    line_continuation: _ => token(seq('\\', optional('\r'), '\n')),
   },
 });
 
