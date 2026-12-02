@@ -165,8 +165,6 @@ module.exports = grammar({
   ],
 
   supertypes: $ => [
-    $._simple_stmt,
-    $._compound_stmt,
     $._expr,
     $.primary_expr,
     $.parameter,
@@ -1044,7 +1042,7 @@ module.exports = grammar({
 
     comment: _ => token(seq('#', /.*/)),
 
-    line_continuation: _ => token(seq('\\', choice(seq(optional('\r'), '\n'), '\0'))),
+    line_continuation: _ => token(seq('\\', optional('\r'), '\n')),
   },
 });
 
